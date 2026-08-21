@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>for you</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #fbf1ee;
+    --paper-warm: #f6e4de;
+    --blush: #f0c6c9;
+    --rose: #d98a95;
+    --rose-deep: #b25566;
+    --ink: #3d2e2e;
+    --gold: #c9a15a;
+    --line: rgba(61,46,46,0.14);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  body{
+    background:
+      radial-gradient(ellipse at top left, var(--paper-warm), var(--paper) 55%);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* subtle paper grain */
+  body::before{
+    content:"";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(0,0,0,0.02) 0, transparent 2px),
+      radial-gradient(circle at 70% 60%, rgba(0,0,0,0.02) 0, transparent 2px);
+    background-size: 3px 3px;
+    z-index: 0;
+  }
+
+  .script{ font-family: 'Caveat', cursive; }
+  .serif{ font-family: 'Cormorant Garamond', serif; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 24px;
+    gap: 34px;
+    z-index: 1;
+  }
+
+  .hero .eyebrow{
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    font-size: 11px;
+    color: var(--rose-deep);
+    margin-bottom: 22px;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards;
+  }
+
+  .hero h1{
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(2.5rem, 8vw, 5.5rem);
+    color: var(--ink);
+    opacity: 0;
+    animation: fadeUp 1.1s ease 0.15s forwards;
+  }
+
+  .hero .sub{
+    font-family: 'Caveat', cursive;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    color: var(--rose-deep);
+    margin-top: 14px;
+    opacity: 0;
+    animation: fadeUp 1.1s ease 0.3s forwards;
+  }
+
+  .reveal-btn{
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rose-deep);
+    background: transparent;
+    border: 1px solid var(--rose-deep);
+    border-radius: 999px;
+    padding: 12px 28px;
+    cursor: pointer;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.6s forwards;
+    transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+  }
+  .reveal-btn:hover{
+    background: var(--rose-deep);
+    color: #fffaf7;
+    transform: translateY(-2px);
+  }
+  .reveal-btn:focus-visible{
+    outline: 2px solid var(--rose-deep);
+    outline-offset: 3px;
+  }
+
+  @keyframes fadeUp{
+    from{ opacity: 0; transform: translateY(16px); }
+    to{ opacity: 1; transform: translateY(0); }
+  }
+
+  .content{
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: opacity 0.9s ease, max-height 1.2s ease;
+  }
+  .content.open{
+    opacity: 1;
+    max-height: none;
+  }
+
+  /* ---------- RIBBON / TIMELINE ---------- */
+  .reel{
+    position: relative;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 24px 160px;
+    z-index: 1;
+  }
+
+  .reel::before{
+    content:"";
+    position: absolute;
+    top: 0;
+    bottom: 80px;
+    left: 50%;
+    width: 2px;
+    background: repeating-linear-gradient(
+      to bottom,
+      var(--rose) 0, var(--rose) 6px, transparent 6px, transparent 14px
+    );
+    transform: translateX(-50%);
+    opacity: 0.5;
+  }
+
+  .section-title{
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
+  }
+  .section-sub{
+    text-align:center;
+    font-size: 13px;
+    color: var(--rose-deep);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 70px;
+  }
+
+  /* ---------- ENTRY CARD ---------- */
+  .entry{
+    position: relative;
+    background: #fffaf7;
+    border-radius: 4px;
+    padding: 34px 32px 30px;
+    margin: 0 auto 90px;
+    max-width: 560px;
+    box-shadow: 0 18px 40px -18px rgba(61,46,46,0.28), 0 2px 4px rgba(61,46,46,0.06);
+    transform: rotate(var(--tilt, -0.6deg));
+    z-index: 1;
+  }
+
+  .entry:nth-child(even){ --tilt: 0.7deg; }
+
+  /* washi tape */
+  .entry::before{
+    content:"";
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+    width: 92px;
+    height: 26px;
+    background: repeating-linear-gradient(
+      45deg, var(--blush), var(--blush) 6px, #e9b9bf 6px, #e9b9bf 12px
+    );
+    opacity: 0.85;
+    box-shadow: 0 2px 3px rgba(0,0,0,0.08);
+  }
+
+  .entry .track-no{
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .entry .era-swatch{
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    max-height: 420px;
+    border-radius: 3px;
+    margin-bottom: 20px;
+    background: var(--era-a, #eecfd3);
+    background-image: linear-gradient(135deg, var(--era-a, #eecfd3), var(--era-b, #d98a95));
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .entry .era-swatch img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .entry .era-swatch span{
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: rgba(255,255,255,0.9);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+  }
+
+  .entry h2{
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 1.7rem;
+    margin-bottom: 4px;
+  }
+
+  .entry .album{
+    font-size: 12px;
+    color: var(--rose-deep);
+    letter-spacing: 0.05em;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+
+  .entry .lyric{
+    font-family: 'Caveat', cursive;
+    font-size: 1.5rem;
+    color: var(--rose-deep);
+    border-left: 2px solid var(--blush);
+    padding-left: 16px;
+    margin-bottom: 20px;
+    line-height: 1.4;
+  }
+
+  .entry .note{
+    font-size: 15px;
+    color: var(--ink);
+    font-weight: 400;
+  }
+  .entry .note::before{
+    content: "";
+  }
+
+  /* closing note */
+  .closing{
+    max-width: 540px;
+    margin: 40px auto 40px;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+  .closing-card{
+    background:
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 33px,
+        rgba(178, 85, 102, 0.16) 34px
+      ),
+      #fdf8ee;
+    border-radius: 2px;
+    padding: 50px 38px 40px;
+    box-shadow: 0 20px 44px -18px rgba(61,46,46,0.35), 0 2px 4px rgba(61,46,46,0.08);
+    position: relative;
+    transform: rotate(-1deg);
+  }
+  .closing-card::before{
+    content:"";
+    position: absolute;
+    top: -16px;
+    left: 12%;
+    transform: translateX(-50%) rotate(-6deg);
+    width: 84px;
+    height: 26px;
+    background: repeating-linear-gradient(
+      45deg, var(--blush), var(--blush) 6px, #e9b9bf 6px, #e9b9bf 12px
+    );
+    opacity: 0.8;
+    box-shadow: 0 2px 3px rgba(0,0,0,0.1);
+  }
+  .closing-card::after{
+    content:"";
+    position: absolute;
+    top: -14px;
+    right: 14%;
+    transform: translateX(50%) rotate(8deg);
+    width: 76px;
+    height: 24px;
+    background: repeating-linear-gradient(
+      45deg, var(--blush), var(--blush) 6px, #e9b9bf 6px, #e9b9bf 12px
+    );
+    opacity: 0.8;
+    box-shadow: 0 2px 3px rgba(0,0,0,0.1);
+  }
+  .closing-card .heart{ display: none; }
+  .closing-card .eyebrow{
+    display: block;
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+    text-transform: none;
+    color: var(--rose-deep);
+    margin-bottom: 18px;
+    transform: rotate(-1deg);
+  }
+  .closing-card p{
+    font-family: 'Caveat', cursive;
+    font-weight: 500;
+    font-size: 1.7rem;
+    line-height: 1.5;
+    color: #2f3a5c;
+    white-space: pre-line;
+    text-align: left;
+  }
+  .closing-card .sign-off{
+    margin-top: 28px;
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    font-size: 1.9rem;
+    color: #2f3a5c;
+    text-align: right;
+    transform: rotate(-1deg);
+  }
+
+  /* folded note */
+  .fold-wrap{
+    max-width: 540px;
+    margin: 10px auto 0;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+  }
+  .fold-note{
+    cursor: pointer;
+    perspective: 1000px;
+    width: 100%;
+  }
+  .fold-closed{
+    background: #fdf8ee;
+    border: 1px solid rgba(178,85,102,0.25);
+    border-radius: 3px;
+    width: 220px;
+    margin: 0 auto;
+    padding: 26px 20px;
+    text-align: center;
+    box-shadow: 0 12px 26px -14px rgba(61,46,46,0.35), 0 1px 3px rgba(61,46,46,0.1);
+    transform: rotate(1.2deg);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+  }
+  .fold-closed::before{
+    content:"";
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    top: 50%;
+    border-top: 1px dashed rgba(178,85,102,0.35);
+  }
+  .fold-note:hover .fold-closed{
+    transform: rotate(1.2deg) translateY(-3px);
+    box-shadow: 0 16px 30px -14px rgba(61,46,46,0.4), 0 1px 3px rgba(61,46,46,0.1);
+  }
+  .fold-closed .fold-icon{
+    display: block;
+    font-size: 20px;
+    color: var(--rose-deep);
+    margin-bottom: 10px;
+  }
+  .fold-closed .fold-text{
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--rose-deep);
+  }
+
+  .fold-open{
+    background:
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 33px,
+        rgba(178, 85, 102, 0.16) 34px
+      ),
+      #fdf8ee;
+    border-radius: 2px;
+    padding: 44px 34px 38px;
+    box-shadow: 0 20px 44px -18px rgba(61,46,46,0.35), 0 2px 4px rgba(61,46,46,0.08);
+    transform: rotate(-0.8deg) scaleY(0.05);
+    transform-origin: top center;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease, max-height 0.6s ease;
+  }
+  .fold-note.open .fold-open{
+    transform: rotate(-0.8deg) scaleY(1);
+    max-height: 600px;
+    opacity: 1;
+  }
+  .fold-note.open .fold-closed{
+    display: none;
+  }
+  .fold-open p{
+    font-family: 'Caveat', cursive;
+    font-weight: 500;
+    font-size: 1.6rem;
+    line-height: 1.5;
+    color: #2f3a5c;
+    text-align: left;
+  }
+
+  /* footer */
+  .footer{
+    text-align:center;
+    padding: 60px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+  .footer p{
+    font-family: 'Caveat', cursive;
+    font-size: 1.3rem;
+    color: var(--rose-deep);
+  }
+
+  @media (max-width: 480px){
+    .reel{ padding: 12px 16px 120px; }
+    .entry{ padding: 26px 20px 22px; margin-bottom: 64px; }
+    .entry .lyric{ font-size: 1.3rem; padding-left: 14px; }
+    .entry h2{ font-size: 1.45rem; }
+    .entry .note{ font-size: 14.5px; }
+    .section-title{ margin-bottom: 6px; }
+    .section-sub{ margin-bottom: 48px; }
+    .hero .eyebrow{ letter-spacing: 0.28em; }
+    .closing-card{ padding: 40px 22px 30px; }
+    .closing-card p{ font-size: 1.4rem; }
+    .closing-card .sign-off{ font-size: 1.6rem; }
+    .fold-open{ padding: 34px 22px 28px; }
+    .fold-open p{ font-size: 1.35rem; }
+  }
+</style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="eyebrow">for you</div>
+    <h1>Maham</h1>
+    <button class="reveal-btn" onclick="revealReel()">open it</button>
+  </section>
+
+  <div class="content" id="content">
+  <section class="reel" id="reel">
+    <div class="section-title">the tracklist</div>
+    <div class="section-sub">one song at a time</div>
+
+    <!-- ENTRIES_START -->
+    <article class="entry" style="--era-a:#8f8f8a; --era-b:#c3401f;">
+      <div class="track-no">Track 01</div>
+      <div class="era-swatch"><img src="one.jpg" alt="Made In The A.M. album cover"></div>
+      <h2>Perfect</h2>
+      <div class="album">Made In The A.M. (Deluxe Edition)</div>
+      <div class="lyric"> If you like to do whatever <br> you’ve been dreaming about <br> Then, baby, you’re perfect <br> Baby, you’re perfect </div>
+      <div class="note">Of course there's the obvious that you are quite literally, perfect in my eyes, there is no one as funny, as great, as sweet, and as caring as you, you are perfect to me and I am so happy we started when we did, and I am so happy we're still going, forever&lt;3</div>
+    </article>
+
+    <article class="entry" style="--era-a:#c98a6b; --era-b:#8a4a3a;">
+      <div class="track-no">Track 02</div>
+      <div class="era-swatch"><img src="two.png" alt="Nobody Compares album cover"></div>
+      <h2>Nobody Compares</h2>
+      <div class="album">Take Me Home</div>
+      <div class="lyric">You’re so London, your own style, your own style <br> And together we’re so good<br> & <br> Nobody compares to you </div>
+      <div class="note">The first lyric reminds me of you because you're so authentically you, whatever your style is, and its so perfect, its so cool its so unlike anyone else, and it goes so well with me, so wont you stay with me, and of course the other lyric, no one in the world could ever compare to you, because no one could ever be you, and you are all that i want</div>
+    </article>
+
+    <article class="entry" style="--era-a:#3a4a4a; --era-b:#1c2626;">
+      <div class="track-no">Track 03</div>
+      <div class="era-swatch"><img src="three.png" alt="FOUR album cover"></div>
+      <h2>No Control</h2>
+      <div class="album">FOUR</div>
+      <div class="lyric">Beside you, I'm a loaded gun <br> I can't contain this anymore <br> I'm all yours, I've got no control, no control</div>
+      <div class="note">With you, I feel like a loaded gun, loaded with the love I have for you, its impossible for me to hold it in, I want to shower you with my love, I want to express it in every way and I'm so happy I get to do that</div>
+    </article>
+
+    <article class="entry" style="--era-a:#3a4a4a; --era-b:#1c2626;">
+      <div class="track-no">Track 04</div>
+      <div class="era-swatch"><img src="three.png" alt="FOUR album cover"></div>
+      <h2>Fireproof</h2>
+      <div class="album">FOUR</div>
+      <div class="lyric">'Cause nobody knows you, baby, the way I do <br> And nobody loves you, baby, the way I do <br> It's been so long, it's been so long, <br> maybe we're fireproof <br>'Cause nobody saves me, baby, the way you do</div>
+      <div class="note">This is like the most I can relate a song to you, I promise you Maham, no one loves you like I do, no one could love you like I do, we're getting through this together, because no one ever saved me like you did, and no one continues to save me every day like you do, so I will do my best, to save you the way you always do, and I am so eternally grateful for everything you do for me, my heart and soul &lt;3</div>
+    </article>
+
+    <article class="entry" style="--era-a:#2b3550; --era-b:#0f1524;">
+      <div class="track-no">Track 05</div>
+      <div class="era-swatch"><img src="four.png" alt="Midnight Memories album cover"></div>
+      <h2>Strong</h2>
+      <div class="album">Midnight Memories</div>
+      <div class="lyric">I'm sorry if I say, "I need ya" <br> But I don't care, I'm not scared of love <br> 'Cause when I'm not with you, I'm weaker <br> Is that so wrong? Is it so wrong <br> That you make me strong?</div>
+      <div class="note">You are the only person who made me feel okay to admit when I'm feeling weak, and showed me that thats not wrong, when I'm not with you, I am weaker, and thats not something I'm ashamed of, because my beloved, you really do make me strong</div>
+    </article>
+
+    <article class="entry" style="--era-a:#8f8f8a; --era-b:#c3401f;">
+      <div class="track-no">Track 06</div>
+      <div class="era-swatch"><img src="one.jpg" alt="Made In The A.M. album cover"></div>
+      <h2>I Want to Write You a Song</h2>
+      <div class="album">Made In The A.M. (Deluxe Edition)</div>
+      <div class="lyric">I couldn't choose</div>
+      <div class="note">I wanted to put the lyrics but honestly the whole song is so beautiful, and every lyric I find myself imagining myself with you. I want to write you a song as beautiful as you are sweet, you are so unbelievably sweet you are so kind, and I want to express that however it may be, in a song even. Your soft cheeks, that are so nice to kiss, like kissing the clouds, when the world is cold, I want to be your place to go, I want to write you a song, so that whenever I'm not with you Maham, you can sing along to the lyrics, and think of me, the way I would always think of you</div>
+    </article>
+
+    <article class="entry" style="--era-a:#c98a6b; --era-b:#8a4a3a;">
+      <div class="track-no">Track 07</div>
+      <div class="era-swatch"><img src="two.png" alt="Take Me Home album cover"></div>
+      <h2>Little Things</h2>
+      <div class="album">Take Me Home</div>
+      <div class="lyric">I couldn't choose</div>
+      <div class="note">Oh Maham, what a sweet song you have introduced me to, a song that perfectly explains the way I feel about you, the things you dont love about yourself, the things you wish you could change, I love them so, I love them genuinely dearly, and I will love them enough to make up for the love that you should give them too, until you and I both love them, this is a song I could dedicate to you, all the things about yourself you view as imperfections, I swear to you, every single feature is something that I could write poems about, because they are part of the reason I am so hopelessly in love with you Maham, my dear, sweet girl &lt;3</div>
+    </article>
+
+    <article class="entry" style="--era-a:#e6c25a; --era-b:#a67c2e;">
+      <div class="track-no">Track 08</div>
+      <div class="era-swatch"><img src="five.png" alt="Up All Night album cover"></div>
+      <h2>One Thing</h2>
+      <div class="album">Up All Night</div>
+      <div class="lyric">'Cause you've got that one thing <br> So, get out, get out, get out of my head <br> And fall into my arms instead</div>
+      <div class="note">A lot of lyrics in this that remind me of you, but you have that one thing Maham, that one thing that no one else does, so I cant handle us being so far away, cant you fall into my arms instead, so we can be together forever, my sweet girl</div>
+    </article>
+
+    <article class="entry" style="--era-a:#e6c25a; --era-b:#a67c2e;">
+      <div class="track-no">Track 09</div>
+      <div class="era-swatch"><img src="five.png" alt="Up All Night album cover"></div>
+      <h2>Moments</h2>
+      <div class="album">Up All Night</div>
+      <div class="lyric">If we could only have this life <br> For one more day <br> If we could only turn back time <br> You know I'll be <br> Your life, your voice <br> Your reason to be <br> My love, my heart <br> Is breathing for this <br> Moment in time</div>
+      <div class="note">Wow, this song hit close to home, I dont want to be without you Maham, if we could have even one more day on this earth, I'd spend it with you, I want to be your life, your reason for breathing if you have no other, my heart beats only for you, only for these moments I get to spend with you, and nothing else, because theres nothing else, that holds this much meaning, than the moments I spend with you</div>
+    </article>
+
+    <article class="entry" style="--era-a:#c98a6b; --era-b:#8a4a3a;">
+      <div class="track-no">Track 10</div>
+      <div class="era-swatch"><img src="two.png" alt="Take Me Home album cover"></div>
+      <h2>Truly Madly Deeply</h2>
+      <div class="album">Take Me Home</div>
+      <div class="lyric">And all those sleepless nights and <br> daydreams where I pictured this <br> I'm just the underdog who finally got the girl <br> And I am not ashamed to tell it to the world</div>
+      <div class="note">HAHAHAA, THIS ONE IS LITERALLY ME, I'm the underdog who got so lucky as to get to be with you, and I'm not ashamed, the nights I spent picturing us together, I won, and you were the one who allowed it for me, and for that I am so grateful, I am truly, madly, deeply, foolishly, completely and hopelessly in love with you, and I wouldnt have it be any other way</div>
+    </article>
+
+    <article class="entry" style="--era-a:#2b3550; --era-b:#0f1524;">
+      <div class="track-no">Track 11</div>
+      <div class="era-swatch"><img src="four.png" alt="Midnight Memories album cover"></div>
+      <h2>Midnight Memories</h2>
+      <div class="album">Midnight Memories</div>
+      <div class="lyric">Big house party with a crowded kitchen <br> People talk shh, but we don't listen <br> Tell me that I'm wrong, but I do what I please <br> Way too many people in the Addison Lee</div>
+      <div class="note">Too many people around us, talking too much, its just noise except what you and me are talking about, put your ears to mine and tell me please, because theres no sound I'd rather hear, than the sound of your voice</div>
+    </article>
+
+    <article class="entry" style="--era-a:#2b3550; --era-b:#0f1524;">
+      <div class="track-no">Track 12</div>
+      <div class="era-swatch"><img src="four.png" alt="Midnight Memories album cover"></div>
+      <h2>Half a Heart</h2>
+      <div class="album">Midnight Memories</div>
+      <div class="lyric">I'm half a man, at best, with <br> half an arrow in my chest <br> I miss everything we do <br> I'm half a heart without you</div>
+      <div class="note">I am incomplete without you, I am half a heart, half a man, I can never be full if you are not there, you are not just my compliment, you are my other half, I cannot live without you Maham, and I dont want to either, so please, be with me, because theres no life I'd live, if you're not in it</div>
+    </article>
+
+    <article class="entry" style="--era-a:#2b3550; --era-b:#0f1524;">
+      <div class="track-no">Track 13</div>
+      <div class="era-swatch"><img src="four.png" alt="Midnight Memories album cover"></div>
+      <h2>Happily</h2>
+      <div class="album">Midnight Memories</div>
+      <div class="lyric">I don't care what people <br> say when we're together <br> You know I just wanna be the one <br> who holds you when you sleep <br> I just want it to be you and I forever <br> I know you wanna leave, so come<br> on, baby, be with me so happily</div>
+      <div class="note">I dont care what people have to say when we're together, I want to be the one for you, they dont have to understand what we do for each other, no one matters except me and you, I want to be the one who holds you, no one else, I dont care if its selfish, I dont want to see you holding anyone else's hand, I dont want to see you with anyone else ever, I want to be with you forever, I will make you happy every day Maham, and one day I will save you, so please wait, and stay with me</div>
+    </article>
+
+    <article class="entry" style="--era-a:#c98a6b; --era-b:#8a4a3a;">
+      <div class="track-no">Track 14</div>
+      <div class="era-swatch"><img src="two.png" alt="Take Me Home album cover"></div>
+      <h2>Still the One</h2>
+      <div class="album">Take Me Home</div>
+      <div class="lyric">I know it's sayin' too much <br> But I will never give up <br> I was so stupid for letting you go <br> But I-I-I know you're still the one<br> I-I-I know you're still the one</div>
+      <div class="note">I will never give up, because you are the one Maham, there is no doubt in my mind that you are the one, you are everything to me, and I would be stupid to ever let go of you, you are the one for me, and I want to be with you for the rest of my life</div>
+    </article>
+
+    <article class="entry" style="--era-a:#c98a6b; --era-b:#8a4a3a;">
+      <div class="track-no">Track 15</div>
+      <div class="era-swatch"><img src="two.png" alt="Take Me Home album cover"></div>
+      <h2>Kiss You</h2>
+      <div class="album">Take Me Home</div>
+      <div class="lyric">Oh, baby, baby, don't you <br> know you got what I need?<br> Looking so good from your head to your feet</div>
+      <div class="note">A lot of lyrics from this song remind me of you but, You have exactly what I need, you look so good all the time, and the other lyrics, I want to give you everything you want, I want you to be able to shout out anything you'd like, and I'd present it to you, any time, thats a fraction of what I want to do for you</div>
+    </article>
+
+    <article class="entry" style="--era-a:#8f8f8a; --era-b:#c3401f;">
+      <div class="track-no">Track 16</div>
+      <div class="era-swatch"><img src="one.jpg" alt="Made In The A.M. album cover"></div>
+      <h2>End of the Day</h2>
+      <div class="album">Made In The A.M. (Deluxe Edition)</div>
+      <div class="lyric">And you follow your heart, even<br> though it'll break sometimes<br> All I know at the end of the day<br> Is you love who you love, and there ain't no other way<br> If there's something I've <br> learned from a million mistakes<br> You're the one that i want at the end of the day</div>
+      <div class="note">You've always followed your heart, even if it hurts sometimes you've made the best choice, and I'm so happy you thought the best choice for you, was me, and so I am so sure Maham, that at the end of the day you are all that I want, whenever I'm tired, talking to you is the only thing that I crave</div>
+    </article>
+
+    <article class="entry" style="--era-a:#8f8f8a; --era-b:#c3401f;">
+      <div class="track-no">Track 17</div>
+      <div class="era-swatch"><img src="one.jpg" alt="Made In The A.M. album cover"></div>
+      <h2>If I Could Fly</h2>
+      <div class="album">Made In The A.M. (Deluxe Edition)</div>
+      <div class="lyric">Pay attention, I hope that you listen<br>'Cause I let my guard down<br>Right now I'm completely defenceless<br>For your eyes only<br> I'll show you my heart<br> For when you're lonely<br>And forget who you are<br>I'm missing half of me<br>When we're apart</div>
+      <div class="note">I will be defenceless in front of you, I want you to see me in a way no one has ever seen me before, for your eyes only, so that I too can see you like that, so when you're lonely and forget who you are, think of me Maham, because I'm missing half of me when I'm not with you, and I know you're missing half of you &lt;3</div>
+    </article>
+
+    <article class="entry" style="--era-a:#5a7a8c; --era-b:#2e4a58;">
+      <div class="track-no">Track 18</div>
+      <div class="era-swatch"><img src="six.png" alt="One Way or Another album cover"></div>
+      <h2>One Way or Another</h2>
+      <div class="album">One Way or Another</div>
+      <div class="lyric">One way or another, I'm gonna find ya<br>I'm gonna get ya, get ya, get ya, get ya<br>&<br>I wanna hold you, wanna hold you tight</div>
+      <div class="note">One way or another I'm going to hold you Maham, whenever we were together I knew one way or another I would make you mine, and be the one to make you happy, because I wanted to do that myself, make you happy, I wanted to do that myself, perhaps its selfish of me, first I just wanted you to be happy, but then I ended up becoming the one who wanted to make you happy, and thank you Maham, for allowing me to do that</div>
+    </article>
+    <!-- ENTRIES_END -->
+
+  </section>
+
+  <section class="closing">
+    <div class="closing-card">
+      <span class="eyebrow">Dear Maham,</span>
+      <p>To the girl who has days where she feels down, to the girl who goes through so much and still gets through it, to the strongest girl I've ever met, to the most beautiful part of my day, that I can never get enough of, to the girl who hated being unsure, but decided to be sure of me, to the girl who still doesn't know, what her future will hold, to the girl who some days, might have not wanted to wake up the next day, I want to tell her, that you are, incredibly strong, that I am here for you, and of course you know that, but just know, however you felt getting through all those things, I just want you to know, I'm glad you made it, I'm so glad you kept going, and I'm so glad you're here, and from now on, however you face it, I'll be right next to you, my arms open for whenever you want to jump into them.</p>
+      <div class="sign-off">From your biggest fanboy</div>
+    </div>
+  </section>
+
+  <section class="fold-wrap">
+    <div class="fold-note" id="foldNote" onclick="unfoldNote()">
+      <div class="fold-closed">
+        <span class="fold-icon">✉</span>
+        <span class="fold-text">Press to unfold</span>
+      </div>
+      <div class="fold-open">
+        <p>I love when you talk about things you're so passionate about, I could listen to you talk about them for hours, please allow me to be the one you tell about every single thing you're so passionate about, because I will always return that passion.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    <p>— more pages coming —</p>
+  </div>
+  </div>
+
+  <script>
+    function revealReel(){
+      var content = document.getElementById('content');
+      content.classList.add('open');
+      content.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function unfoldNote(){
+      var note = document.getElementById('foldNote');
+      note.classList.add('open');
+    }
+  </script>
+
+</body>
+</html>
